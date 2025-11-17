@@ -8,6 +8,9 @@ body {
     background: #f4f4f4;
     line-height: 1.6;
 }
+h1 {
+    animation: animacao-titulo 15s infinite linear;
+}
 .faq-container {
     width: 800px;
     margin: 30px auto;
@@ -15,6 +18,7 @@ body {
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, .3);
+    animation: iniciar-faq 1s;
 }
 .faq-item {
     margin-bottom: 15px;
@@ -51,6 +55,54 @@ body {
 .faq-resposta {
     padding: 15px;
     background: #ccc;
-    border-top: 10px solid #eee;
     color: #000;
+}
+.faq-item[open] .faq-resposta {
+    border-top: 10px solid #eee;
+    animation: abrir-faq 2s;
+}
+@keyframes animacao-titulo {
+    0% {
+        color: #ff0000;
+        margin-left: -10%;
+    }
+    20% {
+        color: #ffff00;
+    }
+    40% {
+        color: #00ff00;
+    }
+    60% {
+        color: #00ffff;
+    }
+    80% {
+        color: #0000ff;
+    }
+    100% {
+        color: #ff00ff;
+        margin-left: 110%;
+    }
+}
+@keyframes iniciar-faq {
+    from {
+        margin-left: -100%;
+    }
+    to {
+        margin-left: 22.5%;
+    }
+}
+@keyframes abrir-faq {
+    0% {
+        opacity: 0;
+        transform: translateX(-500px);
+        border-top-width: 0px;
+    }
+    50% {
+        opacity: 1;
+        transform: translateX(0);
+        border-top-width: 0px;
+    }
+    100% {
+        border-top-width: 10px;
+    }
 }
